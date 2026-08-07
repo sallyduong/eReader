@@ -13,9 +13,11 @@
   font-size: var(--font-size-sm);
 }
 
-.grid {
-  margin-top: var(--space-5);
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
-  gap: var(--space-4);
+.section {
+  margin-top: var(--space-6);
+}
+
+.sectionTitle {
+  font-size: var(--font-size-lg);
+  margin-bottom: var(--space-3);
 }

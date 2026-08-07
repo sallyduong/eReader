@@ -1,0 +1,43 @@
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(43, 33, 24, 0.45);
+  display: flex;
+  align-items: flex-end;
+  z-index: 20;
+}
+
+.panel {
+  width: 100%;
+  max-height: 85%;
+  overflow-y: auto;
+  background: var(--color-paper);
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  box-shadow: var(--shadow-soft);
+  padding: var(--space-4);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-3);
+}
+
+.title {
+  font-size: var(--font-size-lg);
+}
+
+.close {
+  border: none;
+  background: none;
+  color: var(--color-ink-soft);
+  font-size: var(--font-size-lg);
+  line-height: 1;
+  cursor: pointer;
+  padding: var(--space-1);
+}
+
+.close:hover {
+  color: var(--color-accent-burgundy);
+}

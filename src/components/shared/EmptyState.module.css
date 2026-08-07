@@ -1,0 +1,32 @@
+.empty {
+  text-align: center;
+  padding: var(--space-5) var(--space-3);
+  border: 1px dashed var(--color-border);
+  border-radius: var(--radius-md);
+  color: var(--color-ink-soft);
+}
+
+.title {
+  font-family: var(--font-serif);
+  font-size: var(--font-size-md);
+  color: var(--color-ink);
+}
+
+.message {
+  font-family: var(--font-sans);
+  font-size: var(--font-size-sm);
+  margin-top: var(--space-1);
+}
+
+.action {
+  margin-top: var(--space-3);
+  font-family: var(--font-sans);
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+  color: var(--color-accent-burgundy);
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  text-decoration: underline;
+}
