@@ -1,0 +1,42 @@
+.page {
+  min-height: 100%;
+  padding: var(--space-6) var(--space-5);
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+.title {
+  font-size: var(--font-size-2xl);
+  color: var(--color-ink);
+}
+
+.subtitle {
+  font-family: var(--font-sans);
+  color: var(--color-ink-soft);
+  margin-top: var(--space-2);
+  font-size: var(--font-size-md);
+}
+
+.placeholderCard {
+  margin-top: var(--space-6);
+  background: var(--color-paper-raised);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-soft);
+  padding: var(--space-5);
+}
+
+.link {
+  display: inline-block;
+  margin-top: var(--space-4);
+  font-family: var(--font-sans);
+  font-weight: 500;
+  color: var(--color-accent-burgundy);
+  text-decoration: none;
+  border-bottom: 1px solid var(--color-accent-burgundy);
+  padding-bottom: 2px;
+}
+
+.link:hover {
+  opacity: 0.75;
+}
