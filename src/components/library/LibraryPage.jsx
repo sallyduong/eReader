@@ -1,16 +1,18 @@
-import { Link } from 'react-router-dom'
+import { useLibrary } from '../../hooks/useLibrary.js'
+import BookCard from './BookCard.jsx'
 import styles from './LibraryPage.module.css'
 
 export default function LibraryPage() {
+  const { books } = useLibrary()
+
   return (
     <div className={styles.page}>
       <h1 className={styles.title}>Your library</h1>
-      <p className={styles.subtitle}>Phase 1 checkpoint — palette, type, and routing are live.</p>
-      <div className={styles.placeholderCard}>
-        <p>Book shelves will render here starting in Phase 2.</p>
-        <Link className={styles.link} to="/read/demo">
-          Open a reading screen placeholder →
-        </Link>
+      <p className={styles.subtitle}>{books.length} books</p>
+      <div className={styles.grid}>
+        {books.map((book) => (
+          <BookCard key={book.id} book={book} />
+        ))}
       </div>
     </div>
   )

@@ -1,0 +1,16 @@
+.cover {
+  aspect-ratio: 2 / 3;
+  width: 100%;
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: flex-end;
+  padding: var(--space-3);
+  box-shadow: var(--shadow-soft);
+}
+
+.title {
+  font-family: var(--font-serif);
+  font-size: var(--font-size-sm);
+  line-height: 1.25;
+  color: var(--color-paper);
+}

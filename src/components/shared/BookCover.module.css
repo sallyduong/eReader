@@ -1,0 +1,9 @@
+.cover {
+  aspect-ratio: 2 / 3;
+  width: 100%;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-soft);
+  display: block;
+  background: var(--color-paper-raised);
+}
