@@ -47,6 +47,22 @@ export function LibraryProvider({ children }) {
     setBooks((prev) => prev.map((book) => (book.id === bookId ? { ...book, rating } : book)))
   }
 
+  function updateProgress(bookId, currentPage) {
+    setBooks((prev) =>
+      prev.map((book) =>
+        book.id === bookId ? { ...book, currentPage: Math.min(currentPage, book.lengthPages) } : book,
+      ),
+    )
+  }
+
+  function startReading(bookId) {
+    setBooks((prev) =>
+      prev.map((book) =>
+        book.id === bookId ? { ...book, status: 'currently_reading', currentPage: book.currentPage ?? 0 } : book,
+      ),
+    )
+  }
+
   const value = {
     books,
     series,
@@ -55,6 +71,8 @@ export function LibraryProvider({ children }) {
     markFinished,
     createCollection,
     rateBook,
+    updateProgress,
+    startReading,
   }
 
   return <LibraryContext.Provider value={value}>{children}</LibraryContext.Provider>

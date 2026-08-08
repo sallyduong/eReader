@@ -37,7 +37,7 @@ export default function LibraryPage() {
   return (
     <div className={styles.page}>
       <div className={styles.headerRow}>
-        <h1 className={styles.title}>Your Library</h1>
+        <h1 className={styles.title}>Sally's Library</h1>
         <FilterBar filters={filters} onChange={setFilters} />
       </div>
       <p className={styles.subtitle}>{books.length} books</p>
