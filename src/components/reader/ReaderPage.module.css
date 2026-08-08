@@ -54,6 +54,17 @@
   margin: 0 0 var(--space-3);
 }
 
+.highlightMark {
+  background: rgba(192, 138, 52, 0.35);
+  color: inherit;
+  border-radius: 2px;
+  cursor: pointer;
+}
+
+.highlightMark:hover {
+  background: rgba(192, 138, 52, 0.55);
+}
+
 .highlightBanner {
   display: flex;
   align-items: center;

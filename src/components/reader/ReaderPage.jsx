@@ -3,6 +3,7 @@ import { useParams, Link } from 'react-router-dom'
 import { useLibrary } from '../../hooks/useLibrary.js'
 import { useReaderPrefs } from '../../hooks/useReaderPrefs.js'
 import { getChapters } from '../../data/chapters.js'
+import { splitTextWithHighlights } from '../../utils/highlightText.js'
 import ReaderToolbar from './ReaderToolbar.jsx'
 import ReaderHeader from './ReaderHeader.jsx'
 import PacingWidget from './PacingWidget.jsx'
@@ -35,7 +36,7 @@ const FILLER_PARAGRAPHS = [
 
 export default function ReaderPage() {
   const { bookId } = useParams()
-  const { books, updateProgress, startReading, addHighlight } = useLibrary()
+  const { books, updateProgress, startReading, highlights, addHighlight, removeHighlight } = useLibrary()
   const { brightness, warmth, fontSize, lineSpacing } = useReaderPrefs()
   const book = books.find((b) => b.id === bookId)
   const [showPacing, setShowPacing] = useState(true)
@@ -93,6 +94,8 @@ export default function ReaderPage() {
   const pagesLeftInChapter = Math.max(0, chapterEndPage - (book.currentPage ?? 0))
   const minutesLeftInChapter = Math.max(1, Math.round(pagesLeftInChapter * MINUTES_PER_PAGE))
   const percentRead = Math.round(((book.currentPage ?? 0) / book.lengthPages) * 100)
+
+  const chapterHighlights = highlights.filter((h) => h.bookId === book.id && h.location === currentChapter.location)
 
   const totalScreens = Math.ceil(FILLER_PARAGRAPHS.length / PARAGRAPHS_PER_SCREEN)
   const visibleParagraphs = FILLER_PARAGRAPHS.slice(
@@ -189,7 +192,26 @@ export default function ReaderPage() {
               style={{ fontSize: `${fontSize}px`, lineHeight: lineSpacing }}
             >
               {visibleParagraphs.map((paragraph, i) => (
-                <p key={screenIndex * PARAGRAPHS_PER_SCREEN + i}>{paragraph}</p>
+                <p key={screenIndex * PARAGRAPHS_PER_SCREEN + i}>
+                  {splitTextWithHighlights(paragraph, chapterHighlights).map((segment, j) =>
+                    segment.highlight ? (
+                      <mark
+                        key={j}
+                        className={styles.highlightMark}
+                        onPointerUp={(e) => e.stopPropagation()}
+                        onClick={(e) => {
+                          e.stopPropagation()
+                          removeHighlight(book.id, segment.highlight.location, segment.highlight.text)
+                        }}
+                        title="Tap to remove highlight"
+                      >
+                        {segment.text}
+                      </mark>
+                    ) : (
+                      <span key={j}>{segment.text}</span>
+                    ),
+                  )}
+                </p>
               ))}
             </div>
           </div>
