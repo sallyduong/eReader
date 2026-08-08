@@ -10,12 +10,24 @@
   flex-direction: column;
 }
 
-.screen {
+.screenWrap {
   position: relative;
   flex: 1;
   min-height: 0;
-  background: var(--color-paper);
   border-radius: 10px;
+  overflow: hidden;
+}
+
+.screen {
+  position: absolute;
+  inset: 0;
+  background: var(--color-paper);
   overflow-y: auto;
   box-shadow: inset 0 0 0 1px rgba(43, 33, 24, 0.15);
+}
+
+.modalRoot {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
 }

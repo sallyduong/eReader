@@ -4,6 +4,10 @@
   color: inherit;
 }
 
+.coverWrap {
+  position: relative;
+}
+
 .title {
   margin-top: var(--space-2);
   font-family: var(--font-serif);

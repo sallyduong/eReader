@@ -67,7 +67,7 @@ export default function WantToReadList({ books }) {
       <RankedList books={preview} totalCount={orderedBooks.length} reorderable={false} />
 
       <button className={styles.seeAll} onClick={() => setShowAll(true)}>
-        {orderedBooks.length > PREVIEW_COUNT ? `See all ${orderedBooks.length} & reorder →` : 'Reorder →'}
+        {orderedBooks.length > PREVIEW_COUNT ? `See All ${orderedBooks.length} & Reorder →` : 'Reorder →'}
       </button>
 
       {showAll && (

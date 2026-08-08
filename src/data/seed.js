@@ -1,5 +1,6 @@
-// Canned/seed data. Shape follows the PRD's Data Schema (§11) exactly —
-// do not add or rename fields here without updating the PRD's schema too.
+// Canned/seed data. Shape follows the PRD's Data Schema (§11), plus a
+// `rating` field (number 1-5 in 0.25 steps, or null if unrated) added per
+// user request for the Finished-book detail popup.
 //
 // Titles are real, currently-popular books (bestseller lists, mid-2025 to
 // mid-2026). Cover art and page counts are sourced from the Open Library API.
@@ -22,13 +23,14 @@ export const books = [
     seriesPosition: 3,
     dateAdded: '2026-07-10',
     status: 'currently_reading',
-    currentPage: 210,
+    currentPage: 218,
     deadline: '2026-08-21',
     peerData: [
       { peerName: 'Maya', currentPage: 260 },
       { peerName: 'Chris', currentPage: 150 },
       { peerName: 'Priya', currentPage: 300 },
     ],
+    rating: null,
   },
   {
     id: 'book-2',
@@ -45,9 +47,10 @@ export const books = [
     seriesPosition: null,
     dateAdded: '2026-06-14',
     status: 'currently_reading',
-    currentPage: 140,
+    currentPage: 54,
     deadline: null,
     peerData: null,
+    rating: null,
   },
   {
     id: 'book-3',
@@ -64,9 +67,10 @@ export const books = [
     seriesPosition: null,
     dateAdded: '2026-07-22',
     status: 'currently_reading',
-    currentPage: 260,
+    currentPage: 458,
     deadline: '2026-08-19',
     peerData: null,
+    rating: null,
   },
   {
     id: 'book-4',
@@ -82,10 +86,11 @@ export const books = [
     seriesId: 'series-empyrean',
     seriesPosition: 1,
     dateAdded: '2026-01-09',
-    status: 'finished',
-    currentPage: null,
+    status: 'currently_reading',
+    currentPage: 477,
     deadline: null,
     peerData: null,
+    rating: null,
   },
   {
     id: 'book-5',
@@ -105,6 +110,7 @@ export const books = [
     currentPage: null,
     deadline: null,
     peerData: null,
+    rating: 4.5,
   },
   {
     id: 'book-6',
@@ -124,6 +130,7 @@ export const books = [
     currentPage: null,
     deadline: null,
     peerData: null,
+    rating: 3.75,
   },
   {
     id: 'book-7',
@@ -143,6 +150,7 @@ export const books = [
     currentPage: null,
     deadline: null,
     peerData: null,
+    rating: 4.75,
   },
   {
     id: 'book-8',
@@ -162,6 +170,7 @@ export const books = [
     currentPage: null,
     deadline: null,
     peerData: null,
+    rating: 4,
   },
   {
     id: 'book-9',
@@ -181,6 +190,7 @@ export const books = [
     currentPage: null,
     deadline: null,
     peerData: null,
+    rating: 4.25,
   },
   {
     id: 'book-10',
@@ -200,6 +210,7 @@ export const books = [
     currentPage: null,
     deadline: null,
     peerData: null,
+    rating: null,
   },
   {
     id: 'book-11',
@@ -219,6 +230,7 @@ export const books = [
     currentPage: null,
     deadline: null,
     peerData: null,
+    rating: null,
   },
   {
     id: 'book-12',
@@ -238,6 +250,7 @@ export const books = [
     currentPage: null,
     deadline: null,
     peerData: null,
+    rating: null,
   },
   {
     id: 'book-13',
@@ -257,6 +270,7 @@ export const books = [
     currentPage: null,
     deadline: null,
     peerData: null,
+    rating: null,
   },
   {
     id: 'book-14',
@@ -276,6 +290,7 @@ export const books = [
     currentPage: null,
     deadline: null,
     peerData: null,
+    rating: null,
   },
   {
     id: 'book-15',
@@ -295,6 +310,7 @@ export const books = [
     currentPage: null,
     deadline: null,
     peerData: null,
+    rating: null,
   },
   {
     id: 'book-16',
@@ -314,6 +330,7 @@ export const books = [
     currentPage: null,
     deadline: null,
     peerData: null,
+    rating: null,
   },
   {
     id: 'book-17',
@@ -333,6 +350,7 @@ export const books = [
     currentPage: null,
     deadline: null,
     peerData: null,
+    rating: null,
   },
   {
     id: 'book-18',
@@ -352,6 +370,7 @@ export const books = [
     currentPage: null,
     deadline: null,
     peerData: null,
+    rating: null,
   },
 ]
 
@@ -382,9 +401,15 @@ export const collections = [
   },
   {
     id: 'collection-beach-reads',
-    name: 'Beach reads',
+    name: 'Beach Reads',
     isBuiltIn: false,
     bookIds: ['book-15', 'book-16', 'book-14'],
+  },
+  {
+    id: 'collection-romcom',
+    name: 'Romcom',
+    isBuiltIn: false,
+    bookIds: ['book-5', 'book-15'],
   },
 ]
 

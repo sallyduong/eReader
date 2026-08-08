@@ -2,8 +2,12 @@
   display: block;
   text-decoration: none;
   color: inherit;
-  width: 106px;
-  flex: none;
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.coverWrap {
+  position: relative;
 }
 
 .title {
@@ -20,8 +24,22 @@
   margin-top: 2px;
 }
 
-.progressTrack {
+.progressRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
   margin-top: var(--space-2);
+}
+
+.progressPercent {
+  font-family: var(--font-sans);
+  font-size: var(--font-size-xs);
+  color: var(--color-ink-soft);
+  flex: none;
+}
+
+.progressTrack {
+  flex: 1;
   height: 5px;
   border-radius: 3px;
   background: var(--color-paper-raised);
@@ -33,11 +51,4 @@
   background: var(--color-accent-green);
   border-radius: 3px;
   transition: width var(--transition-tactile);
-}
-
-.progressLabel {
-  margin-top: var(--space-1);
-  font-family: var(--font-sans);
-  font-size: var(--font-size-xs);
-  color: var(--color-ink-soft);
 }

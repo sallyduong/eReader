@@ -3,8 +3,10 @@ import { books as seedBooks, series as seedSeries, collections as seedCollection
 
 export const LibraryContext = createContext(null)
 
+let collectionIdCounter = 0
+
 export function LibraryProvider({ children }) {
-  const [books] = useState(seedBooks)
+  const [books, setBooks] = useState(seedBooks)
   const [series] = useState(seedSeries)
   const [collections, setCollections] = useState(seedCollections)
 
@@ -23,7 +25,37 @@ export function LibraryProvider({ children }) {
     )
   }
 
-  const value = { books, series, collections, reorderWantToRead }
+  function markFinished(bookId) {
+    setBooks((prev) =>
+      prev.map((book) => (book.id === bookId ? { ...book, status: 'finished', currentPage: null } : book)),
+    )
+  }
+
+  function createCollection(name, bookIds) {
+    setCollections((prev) => [
+      ...prev,
+      {
+        id: `collection-${Date.now()}-${collectionIdCounter++}`,
+        name,
+        isBuiltIn: false,
+        bookIds,
+      },
+    ])
+  }
+
+  function rateBook(bookId, rating) {
+    setBooks((prev) => prev.map((book) => (book.id === bookId ? { ...book, rating } : book)))
+  }
+
+  const value = {
+    books,
+    series,
+    collections,
+    reorderWantToRead,
+    markFinished,
+    createCollection,
+    rateBook,
+  }
 
   return <LibraryContext.Provider value={value}>{children}</LibraryContext.Provider>
 }

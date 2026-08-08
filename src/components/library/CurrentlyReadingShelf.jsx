@@ -2,10 +2,8 @@ import CurrentlyReadingCard from './CurrentlyReadingCard.jsx'
 import EmptyState from '../shared/EmptyState.jsx'
 import styles from './CurrentlyReadingShelf.module.css'
 
-export default function CurrentlyReadingShelf({ books }) {
-  const currentlyReading = books.filter((book) => book.status === 'currently_reading')
-
-  if (currentlyReading.length === 0) {
+export default function CurrentlyReadingShelf({ books, onMarkFinished }) {
+  if (books.length === 0) {
     return (
       <EmptyState
         title="Nothing in progress"
@@ -16,8 +14,8 @@ export default function CurrentlyReadingShelf({ books }) {
 
   return (
     <div className={styles.shelf}>
-      {currentlyReading.map((book) => (
-        <CurrentlyReadingCard key={book.id} book={book} />
+      {books.map((book) => (
+        <CurrentlyReadingCard key={book.id} book={book} onMarkFinished={onMarkFinished} />
       ))}
     </div>
   )
