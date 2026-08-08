@@ -24,6 +24,20 @@
   background: var(--color-paper);
   overflow-y: auto;
   box-shadow: inset 0 0 0 1px rgba(43, 33, 24, 0.15);
+  scrollbar-color: var(--color-border) var(--color-paper-raised);
+}
+
+.screen::-webkit-scrollbar {
+  width: 8px;
+}
+
+.screen::-webkit-scrollbar-track {
+  background: var(--color-paper-raised);
+}
+
+.screen::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: 4px;
 }
 
 .modalRoot {

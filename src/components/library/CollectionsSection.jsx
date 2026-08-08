@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useLibrary } from '../../hooks/useLibrary.js'
+import { useReaderPrefs } from '../../hooks/useReaderPrefs.js'
 import Modal from '../shared/Modal.jsx'
 import BookCover from '../shared/BookCover.jsx'
 import NewCollectionModal from './NewCollectionModal.jsx'
@@ -8,21 +9,28 @@ import styles from './CollectionsSection.module.css'
 
 export default function CollectionsSection({ books }) {
   const { collections } = useLibrary()
+  const { warmth } = useReaderPrefs()
   const [openCollectionId, setOpenCollectionId] = useState(null)
   const [creating, setCreating] = useState(false)
 
   const customCollections = collections.filter((c) => !c.isBuiltIn)
   const openCollection = customCollections.find((c) => c.id === openCollectionId)
+  const warmthFilter = { filter: `sepia(${warmth}%)` }
 
   return (
     <div>
       <div className={styles.row}>
         {customCollections.map((collection) => (
-          <button key={collection.id} className={styles.chip} onClick={() => setOpenCollectionId(collection.id)}>
+          <button
+            key={collection.id}
+            className={styles.chip}
+            style={warmthFilter}
+            onClick={() => setOpenCollectionId(collection.id)}
+          >
             {collection.name} <span className={styles.count}>{collection.bookIds.length}</span>
           </button>
         ))}
-        <button className={styles.newChip} onClick={() => setCreating(true)}>
+        <button className={styles.newChip} style={warmthFilter} onClick={() => setCreating(true)}>
           + New Collection
         </button>
       </div>

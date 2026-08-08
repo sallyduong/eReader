@@ -1,14 +1,13 @@
-import { useState } from 'react'
 import { useLibrary } from '../../hooks/useLibrary.js'
 import Modal from '../shared/Modal.jsx'
 import { getChapters } from '../../data/chapters.js'
 import styles from './BookmarksPanel.module.css'
 
 export default function BookmarksPanel({ book, onClose, onJumpToPage }) {
-  const { bookmarks, addBookmark, removeBookmark } = useLibrary()
-  const [label, setLabel] = useState('')
+  const { bookmarks, highlights, addBookmark, removeBookmark } = useLibrary()
   const chapters = getChapters(book)
   const bookBookmarks = bookmarks.filter((b) => b.bookId === book.id)
+  const bookHighlights = highlights.filter((h) => h.bookId === book.id)
 
   function currentLocation() {
     const chapter =
@@ -24,36 +23,21 @@ export default function BookmarksPanel({ book, onClose, onJumpToPage }) {
     return chapter ? chapter.startPage : 1
   }
 
-  function handleAdd() {
-    addBookmark(book.id, currentLocation(), label.trim() || null)
-    setLabel('')
-  }
-
   return (
     <Modal title="Bookmarks" onClose={onClose}>
-      <div className={styles.addRow}>
-        <input
-          className={styles.labelInput}
-          placeholder="Optional label"
-          value={label}
-          onChange={(e) => setLabel(e.target.value)}
-        />
-        <button className={styles.addButton} onClick={handleAdd}>
-          + Add Here
-        </button>
-      </div>
+      <button className={styles.addButton} onClick={() => addBookmark(book.id, currentLocation())}>
+        + Bookmark This Page
+      </button>
 
+      <div className={styles.sectionTitle}>Bookmarked Pages</div>
       {bookBookmarks.length === 0 ? (
-        <p className={styles.empty}>No bookmarks yet.</p>
+        <p className={styles.empty}>No bookmarked pages yet.</p>
       ) : (
         <ul className={styles.list}>
           {bookBookmarks.map((bookmark, i) => (
             <li key={`${bookmark.location}-${i}`} className={styles.item}>
-              <button
-                className={styles.jumpButton}
-                onClick={() => onJumpToPage(locationToPage(bookmark.location))}
-              >
-                {bookmark.label || bookmark.location}
+              <button className={styles.jumpButton} onClick={() => onJumpToPage(locationToPage(bookmark.location))}>
+                Page {locationToPage(bookmark.location)}
               </button>
               <button
                 className={styles.removeButton}
@@ -61,6 +45,25 @@ export default function BookmarksPanel({ book, onClose, onJumpToPage }) {
                 aria-label="Remove bookmark"
               >
                 ✕
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
+
+      <div className={styles.sectionTitle}>Highlighted Text</div>
+      {bookHighlights.length === 0 ? (
+        <p className={styles.empty}>No highlights yet.</p>
+      ) : (
+        <ul className={styles.list}>
+          {bookHighlights.map((highlight, i) => (
+            <li key={`${highlight.location}-${i}`} className={styles.highlightItem}>
+              <button
+                className={styles.highlightButton}
+                onClick={() => onJumpToPage(locationToPage(highlight.location))}
+              >
+                <span className={styles.highlightText}>“{highlight.text}”</span>
+                <span className={styles.highlightPage}>Page {locationToPage(highlight.location)}</span>
               </button>
             </li>
           ))}

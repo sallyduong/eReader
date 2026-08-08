@@ -3,7 +3,7 @@ import styles from './DeviceFrame.module.css'
 export default function DeviceFrame({ children }) {
   return (
     <div className={styles.frame}>
-      <div className={styles.screenWrap}>
+      <div className={styles.screenWrap} id="device-screen-wrap">
         <div className={styles.screen} id="device-screen">
           {children}
         </div>

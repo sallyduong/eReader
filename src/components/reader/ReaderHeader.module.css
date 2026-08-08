@@ -37,7 +37,14 @@
   margin-top: 2px;
 }
 
-.menuButton {
+.iconButtons {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.iconButton {
   flex: none;
   font-size: var(--font-size-lg);
   line-height: 1;
@@ -48,6 +55,6 @@
   padding: var(--space-1);
 }
 
-.menuButton:hover {
+.iconButton:hover {
   color: var(--color-accent-burgundy);
 }

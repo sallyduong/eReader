@@ -51,4 +51,8 @@
   --color-ink-soft: #b8a98f;
   --color-border: #4a3d2c;
   --shadow-soft: 0 2px 10px rgba(0, 0, 0, 0.35);
+
+  /* lightened so text/buttons using these accents stay readable on dark backgrounds */
+  --color-accent-burgundy: #e0938a;
+  --color-accent-green: #9bcb8c;
 }

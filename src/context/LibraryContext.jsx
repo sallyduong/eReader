@@ -4,6 +4,7 @@ import {
   series as seedSeries,
   collections as seedCollections,
   bookmarks as seedBookmarks,
+  highlights as seedHighlights,
 } from '../data/seed.js'
 
 export const LibraryContext = createContext(null)
@@ -15,6 +16,7 @@ export function LibraryProvider({ children }) {
   const [series] = useState(seedSeries)
   const [collections, setCollections] = useState(seedCollections)
   const [bookmarks, setBookmarks] = useState(seedBookmarks)
+  const [highlights] = useState(seedHighlights)
 
   function reorderWantToRead(bookId, direction) {
     setCollections((prev) =>
@@ -69,10 +71,10 @@ export function LibraryProvider({ children }) {
     )
   }
 
-  function addBookmark(bookId, location, label) {
+  function addBookmark(bookId, location) {
     setBookmarks((prev) => {
       if (prev.some((b) => b.bookId === bookId && b.location === location)) return prev
-      return [...prev, { bookId, location, label }]
+      return [...prev, { bookId, location, label: null }]
     })
   }
 
@@ -85,6 +87,7 @@ export function LibraryProvider({ children }) {
     series,
     collections,
     bookmarks,
+    highlights,
     reorderWantToRead,
     markFinished,
     createCollection,

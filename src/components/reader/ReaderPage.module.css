@@ -2,6 +2,8 @@
   display: flex;
   flex-direction: column;
   height: 100%;
+  color: var(--color-ink);
+  background: var(--color-paper);
 }
 
 .body {
@@ -20,12 +22,6 @@
   font-size: var(--font-size-sm);
   color: var(--color-ink-soft);
   margin-top: 2px;
-}
-
-.navToolbar {
-  display: flex;
-  gap: var(--space-4);
-  padding: var(--space-2) var(--space-4) 0;
 }
 
 .navButton {
@@ -52,8 +48,6 @@
 
 .chapterText {
   font-family: var(--font-serif);
-  font-size: var(--font-size-sm);
-  line-height: 1.6;
 }
 
 .chapterText p {

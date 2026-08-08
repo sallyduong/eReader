@@ -1,22 +1,7 @@
-.addRow {
-  display: flex;
-  gap: var(--space-2);
-  margin-bottom: var(--space-4);
-}
-
-.labelInput {
-  flex: 1;
-  font-family: var(--font-sans);
-  font-size: var(--font-size-sm);
-  color: var(--color-ink);
-  background: var(--color-paper-raised);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-sm);
-  padding: var(--space-2) var(--space-3);
-}
-
 .addButton {
-  flex: none;
+  display: block;
+  width: 100%;
+  margin-bottom: var(--space-4);
   font-family: var(--font-sans);
   font-size: var(--font-size-sm);
   font-weight: 500;
@@ -26,7 +11,19 @@
   border-radius: var(--radius-sm);
   padding: var(--space-2) var(--space-3);
   cursor: pointer;
-  white-space: nowrap;
+}
+
+.sectionTitle {
+  font-family: var(--font-sans);
+  font-size: var(--font-size-xs);
+  color: var(--color-ink-soft);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin: var(--space-4) 0 var(--space-2);
+}
+
+.sectionTitle:first-of-type {
+  margin-top: 0;
 }
 
 .empty {
@@ -81,4 +78,40 @@
 
 .removeButton:hover {
   color: var(--color-accent-burgundy);
+}
+
+.highlightItem {
+  border-bottom: 1px solid var(--color-border);
+  padding: var(--space-2) 0;
+}
+
+.highlightButton {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-1);
+  text-align: left;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+
+.highlightButton:hover .highlightText {
+  color: var(--color-accent-burgundy);
+}
+
+.highlightText {
+  font-family: var(--font-serif);
+  font-size: var(--font-size-sm);
+  font-style: italic;
+  color: var(--color-ink);
+  line-height: 1.5;
+}
+
+.highlightPage {
+  font-family: var(--font-sans);
+  font-size: var(--font-size-xs);
+  color: var(--color-ink-soft);
 }

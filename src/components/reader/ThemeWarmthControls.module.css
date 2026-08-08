@@ -1,0 +1,85 @@
+.section {
+  margin-bottom: var(--space-4);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: var(--space-3);
+}
+
+.label {
+  font-family: var(--font-sans);
+  font-size: var(--font-size-sm);
+}
+
+.toggleSwitch {
+  width: 40px;
+  height: 22px;
+  border-radius: 999px;
+  border: none;
+  background: var(--color-border);
+  position: relative;
+  cursor: pointer;
+  padding: 0;
+  flex: none;
+  transition: background var(--transition-tactile);
+}
+
+.toggleSwitch[data-on='true'] {
+  background: var(--color-accent-green);
+}
+
+.toggleKnob {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--color-paper);
+  transition: transform var(--transition-tactile);
+}
+
+.toggleSwitch[data-on='true'] .toggleKnob {
+  transform: translateX(18px);
+}
+
+.checkboxRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-family: var(--font-sans);
+  font-size: var(--font-size-sm);
+  cursor: pointer;
+}
+
+.inlineSchedule {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  flex: none;
+}
+
+.inlineSchedule input {
+  font-family: var(--font-sans);
+  font-size: var(--font-size-xs);
+  color: var(--color-ink);
+  background: var(--color-paper-raised);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: 2px 4px;
+  width: 90px;
+}
+
+.scheduleSeparator {
+  color: var(--color-ink-soft);
+  font-size: var(--font-size-xs);
+}
+
+.warmthSlider {
+  flex: 1;
+  accent-color: var(--color-accent-amber);
+}

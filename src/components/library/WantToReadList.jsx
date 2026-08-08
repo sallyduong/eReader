@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useLibrary } from '../../hooks/useLibrary.js'
+import { useReaderPrefs } from '../../hooks/useReaderPrefs.js'
 import BookCover from '../shared/BookCover.jsx'
 import EmptyState from '../shared/EmptyState.jsx'
 import Modal from '../shared/Modal.jsx'
@@ -9,10 +10,12 @@ import styles from './WantToReadList.module.css'
 const PREVIEW_COUNT = 3
 
 function RankedList({ books, totalCount, reorderWantToRead, reorderable }) {
+  const { warmth } = useReaderPrefs()
+
   return (
     <ol className={styles.list}>
       {books.map((book, index) => (
-        <li key={book.id} className={styles.item}>
+        <li key={book.id} className={styles.item} style={{ filter: `sepia(${warmth}%)` }}>
           <Link to={`/read/${book.id}`} className={styles.coverWrap}>
             <BookCover id={book.id} title={book.title} coverUrl={book.coverUrl} />
           </Link>

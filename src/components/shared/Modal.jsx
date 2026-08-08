@@ -2,7 +2,7 @@ import { useEffect } from 'react'
 import { createPortal } from 'react-dom'
 import styles from './Modal.module.css'
 
-export default function Modal({ title, onClose, children, size }) {
+export default function Modal({ title, onClose, children, size, backdrop = true }) {
   const modalRoot = document.getElementById('modal-root')
 
   useEffect(() => {
@@ -18,9 +18,10 @@ export default function Modal({ title, onClose, children, size }) {
   if (!modalRoot) return null
 
   const panelClass = size === 'large' ? `${styles.panel} ${styles.panelLarge}` : styles.panel
+  const overlayClass = backdrop ? styles.overlay : `${styles.overlay} ${styles.overlayClear}`
 
   return createPortal(
-    <div className={styles.overlay} onClick={onClose}>
+    <div className={overlayClass} onClick={onClose}>
       <div className={panelClass} onClick={(e) => e.stopPropagation()}>
         <div className={styles.header}>
           <h2 className={styles.title}>{title}</h2>

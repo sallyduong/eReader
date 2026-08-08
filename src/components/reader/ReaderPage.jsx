@@ -1,12 +1,15 @@
 import { useEffect, useRef, useState } from 'react'
 import { useParams, Link } from 'react-router-dom'
 import { useLibrary } from '../../hooks/useLibrary.js'
+import { useReaderPrefs } from '../../hooks/useReaderPrefs.js'
 import { getChapters } from '../../data/chapters.js'
 import ReaderToolbar from './ReaderToolbar.jsx'
 import ReaderHeader from './ReaderHeader.jsx'
 import PacingWidget from './PacingWidget.jsx'
 import TableOfContents from './TableOfContents.jsx'
 import BookmarksPanel from './BookmarksPanel.jsx'
+import ReadingScreenToolbar from './ReadingScreenToolbar.jsx'
+import DisplaySettings from './DisplaySettings.jsx'
 import Modal from '../shared/Modal.jsx'
 import styles from './ReaderPage.module.css'
 
@@ -33,9 +36,11 @@ const FILLER_PARAGRAPHS = [
 export default function ReaderPage() {
   const { bookId } = useParams()
   const { books, updateProgress, startReading } = useLibrary()
+  const { brightness, warmth, fontSize, lineSpacing } = useReaderPrefs()
   const book = books.find((b) => b.id === bookId)
   const [showPacing, setShowPacing] = useState(true)
-  const [showNavToolbar, setShowNavToolbar] = useState(false)
+  const [showToolbar, setShowToolbar] = useState(false)
+  const [showUniversalSettings, setShowUniversalSettings] = useState(false)
   const [showToc, setShowToc] = useState(false)
   const [showBookmarks, setShowBookmarks] = useState(false)
   const [screenIndex, setScreenIndex] = useState(0)
@@ -118,55 +123,35 @@ export default function ReaderPage() {
   }
 
   return (
-    <div className={styles.page}>
+    <div className={styles.page} style={{ filter: `brightness(${brightness}%) sepia(${warmth}%)` }}>
       {book.status === 'currently_reading' ? (
         <ReaderHeader
           chapterTitle={currentChapter.title}
           minutesLeft={minutesLeftInChapter}
-          onToggleMenu={() => setShowNavToolbar((v) => !v)}
+          onOpenSettings={() => setShowUniversalSettings(true)}
+          onOpenToolbar={() => setShowToolbar(true)}
         />
       ) : (
-        <ReaderToolbar title={book.title} />
-      )}
-
-      {book.status === 'currently_reading' && showNavToolbar && (
-        <div className={styles.navToolbar}>
-          <button
-            className={styles.navButton}
-            onClick={() => {
-              setShowToc(true)
-              setShowNavToolbar(false)
-            }}
-          >
-            Contents
+        <ReaderToolbar title={book.title}>
+          <button className={styles.navButton} onClick={() => setShowUniversalSettings(true)}>
+            ⚙
           </button>
-          <button
-            className={styles.navButton}
-            onClick={() => {
-              setShowBookmarks(true)
-              setShowNavToolbar(false)
-            }}
-          >
-            Bookmarks
-          </button>
-        </div>
+        </ReaderToolbar>
       )}
 
       <div className={styles.body}>
         {book.status === 'currently_reading' && (
-          <>
-            <div
-              className={styles.pageArea}
-              onPointerDown={handlePointerDown}
-              onPointerUp={handlePointerUp}
-            >
-              <div className={styles.chapterText}>
-                {visibleParagraphs.map((paragraph, i) => (
-                  <p key={screenIndex * PARAGRAPHS_PER_SCREEN + i}>{paragraph}</p>
-                ))}
-              </div>
+          <div
+            className={styles.pageArea}
+            onPointerDown={handlePointerDown}
+            onPointerUp={handlePointerUp}
+          >
+            <div className={styles.chapterText} style={{ fontSize: `${fontSize}px`, lineHeight: lineSpacing }}>
+              {visibleParagraphs.map((paragraph, i) => (
+                <p key={screenIndex * PARAGRAPHS_PER_SCREEN + i}>{paragraph}</p>
+              ))}
             </div>
-          </>
+          </div>
         )}
 
         {book.status === 'want_to_read' && (
@@ -201,11 +186,27 @@ export default function ReaderPage() {
         </Modal>
       )}
 
+      {showToolbar && (
+        <ReadingScreenToolbar
+          onClose={() => setShowToolbar(false)}
+          onOpenContents={() => {
+            setShowToc(true)
+            setShowToolbar(false)
+          }}
+          onOpenBookmarks={() => {
+            setShowBookmarks(true)
+            setShowToolbar(false)
+          }}
+        />
+      )}
+
       {showToc && <TableOfContents book={book} onClose={() => setShowToc(false)} onJumpToPage={handleJumpToPage} />}
 
       {showBookmarks && (
         <BookmarksPanel book={book} onClose={() => setShowBookmarks(false)} onJumpToPage={handleJumpToPage} />
       )}
+
+      {showUniversalSettings && <DisplaySettings onClose={() => setShowUniversalSettings(false)} />}
     </div>
   )
 }
