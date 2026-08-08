@@ -1,5 +1,10 @@
 import { createContext, useState } from 'react'
-import { books as seedBooks, series as seedSeries, collections as seedCollections } from '../data/seed.js'
+import {
+  books as seedBooks,
+  series as seedSeries,
+  collections as seedCollections,
+  bookmarks as seedBookmarks,
+} from '../data/seed.js'
 
 export const LibraryContext = createContext(null)
 
@@ -9,6 +14,7 @@ export function LibraryProvider({ children }) {
   const [books, setBooks] = useState(seedBooks)
   const [series] = useState(seedSeries)
   const [collections, setCollections] = useState(seedCollections)
+  const [bookmarks, setBookmarks] = useState(seedBookmarks)
 
   function reorderWantToRead(bookId, direction) {
     setCollections((prev) =>
@@ -63,16 +69,30 @@ export function LibraryProvider({ children }) {
     )
   }
 
+  function addBookmark(bookId, location, label) {
+    setBookmarks((prev) => {
+      if (prev.some((b) => b.bookId === bookId && b.location === location)) return prev
+      return [...prev, { bookId, location, label }]
+    })
+  }
+
+  function removeBookmark(bookId, location) {
+    setBookmarks((prev) => prev.filter((b) => !(b.bookId === bookId && b.location === location)))
+  }
+
   const value = {
     books,
     series,
     collections,
+    bookmarks,
     reorderWantToRead,
     markFinished,
     createCollection,
     rateBook,
     updateProgress,
     startReading,
+    addBookmark,
+    removeBookmark,
   }
 
   return <LibraryContext.Provider value={value}>{children}</LibraryContext.Provider>

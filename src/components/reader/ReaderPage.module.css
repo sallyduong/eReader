@@ -1,9 +1,14 @@
 .page {
-  padding-bottom: var(--space-6);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
 }
 
 .body {
-  padding: var(--space-4);
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  padding: var(--space-4) var(--space-4) var(--space-6);
 }
 
 .meta {
@@ -17,37 +22,26 @@
   margin-top: 2px;
 }
 
-.advanceBanner {
+.navToolbar {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-3);
-  background: var(--color-paper-raised);
-  border-left: 3px solid var(--color-accent-burgundy);
-  padding: var(--space-3) var(--space-4);
+  gap: var(--space-4);
+  padding: var(--space-2) var(--space-4) 0;
 }
 
-.advanceButton {
-  font-family: var(--font-sans);
-  font-size: var(--font-size-sm);
-  font-weight: 500;
-  color: var(--color-paper);
-  background: var(--color-accent-burgundy);
-  border: none;
-  border-radius: var(--radius-sm);
-  padding: var(--space-2) var(--space-3);
-  cursor: pointer;
-}
-
-.advanceButton:disabled {
-  opacity: 0.4;
-  cursor: default;
-}
-
-.advanceHint {
+.navButton {
   font-family: var(--font-sans);
   font-size: var(--font-size-xs);
-  color: var(--color-ink-soft);
+  font-weight: 500;
+  color: var(--color-accent-burgundy);
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.navButton:hover {
+  opacity: 0.75;
 }
 
 .pageArea {
@@ -56,13 +50,7 @@
   cursor: pointer;
 }
 
-.chapterHeading {
-  font-size: var(--font-size-md);
-  color: var(--color-ink-soft);
-}
-
 .chapterText {
-  margin-top: var(--space-3);
   font-family: var(--font-serif);
   font-size: var(--font-size-sm);
   line-height: 1.6;
@@ -70,14 +58,6 @@
 
 .chapterText p {
   margin: 0 0 var(--space-3);
-}
-
-.screenIndicator {
-  margin-top: var(--space-3);
-  text-align: center;
-  font-family: var(--font-sans);
-  font-size: var(--font-size-xs);
-  color: var(--color-ink-soft);
 }
 
 .description {
@@ -111,6 +91,33 @@
   background: var(--color-paper-raised);
   border-radius: 999px;
   padding: var(--space-1) var(--space-3);
+}
+
+.footer {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-4);
+  border-top: 1px solid var(--color-border);
+}
+
+.footerTitle {
+  font-family: var(--font-sans);
+  font-size: var(--font-size-xs);
+  color: var(--color-ink-soft);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.footerPercent {
+  flex: none;
+  font-family: var(--font-sans);
+  font-size: var(--font-size-xs);
+  font-weight: 500;
+  color: var(--color-ink-soft);
 }
 
 .notFound {

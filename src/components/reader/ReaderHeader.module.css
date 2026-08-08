@@ -1,0 +1,53 @@
+.header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-4) 0;
+}
+
+.back {
+  flex: none;
+  font-size: var(--font-size-lg);
+  line-height: 1;
+  color: var(--color-ink-soft);
+  text-decoration: none;
+}
+
+.back:hover {
+  color: var(--color-accent-burgundy);
+}
+
+.chapterInfo {
+  flex: 1;
+  min-width: 0;
+}
+
+.chapterTitle {
+  font-family: var(--font-serif);
+  font-size: var(--font-size-md);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.minutesLeft {
+  font-family: var(--font-sans);
+  font-size: var(--font-size-xs);
+  color: var(--color-ink-soft);
+  margin-top: 2px;
+}
+
+.menuButton {
+  flex: none;
+  font-size: var(--font-size-lg);
+  line-height: 1;
+  color: var(--color-ink-soft);
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: var(--space-1);
+}
+
+.menuButton:hover {
+  color: var(--color-accent-burgundy);
+}

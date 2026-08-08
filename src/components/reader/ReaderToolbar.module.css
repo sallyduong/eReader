@@ -18,8 +18,15 @@
 }
 
 .title {
+  flex: 1;
   font-size: var(--font-size-md);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+.actions {
+  flex: none;
+  display: flex;
+  gap: var(--space-2);
 }

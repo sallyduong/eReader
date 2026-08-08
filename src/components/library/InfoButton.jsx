@@ -17,11 +17,9 @@ export default function InfoButton({ book, onMarkFinished }) {
         }}
         aria-label={`Options for ${book.title}`}
       >
-        <span className={styles.visual}>
-          <span className={styles.dot} />
-          <span className={styles.dot} />
-          <span className={styles.dot} />
-        </span>
+        <span className={styles.dot} />
+        <span className={styles.dot} />
+        <span className={styles.dot} />
       </button>
       {open && (
         <Modal title={book.title} onClose={() => setOpen(false)} size="large">

@@ -1,31 +1,21 @@
 .button {
   position: absolute;
-  top: 0;
-  right: 0;
-  width: 70%;
-  height: 70%;
-  border: none;
-  background: transparent;
-  padding: 0;
-  cursor: pointer;
-}
-
-.visual {
-  position: absolute;
   top: 4px;
   right: 4px;
   width: 26px;
   height: 26px;
   border-radius: 50%;
+  border: none;
   background: rgba(43, 33, 24, 0.55);
+  padding: 0;
+  cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 2px;
-  pointer-events: none;
 }
 
-.button:hover .visual {
+.button:hover {
   background: rgba(43, 33, 24, 0.8);
 }
 

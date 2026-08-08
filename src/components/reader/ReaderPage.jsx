@@ -3,14 +3,17 @@ import { useParams, Link } from 'react-router-dom'
 import { useLibrary } from '../../hooks/useLibrary.js'
 import { getChapters } from '../../data/chapters.js'
 import ReaderToolbar from './ReaderToolbar.jsx'
+import ReaderHeader from './ReaderHeader.jsx'
 import PacingWidget from './PacingWidget.jsx'
+import TableOfContents from './TableOfContents.jsx'
+import BookmarksPanel from './BookmarksPanel.jsx'
 import Modal from '../shared/Modal.jsx'
 import styles from './ReaderPage.module.css'
 
-const ADVANCE_PAGES = 10
-const PARAGRAPHS_PER_SCREEN = 3
+const PARAGRAPHS_PER_SCREEN = 4
 const SWIPE_THRESHOLD = 50
 const TAP_MOVE_TOLERANCE = 10
+const MINUTES_PER_PAGE = 1.5
 
 const FILLER_PARAGRAPHS = [
   'The room held its quiet the way old rooms do, settled and unhurried, as if it had been waiting for someone to notice it. Outside, the light was doing the thing it did at this hour, turning everything the color of weak tea.',
@@ -19,6 +22,12 @@ const FILLER_PARAGRAPHS = [
   'It occurred to her that she had been waiting for a sign, and that she had probably already missed several. That was usually how it went — the important moments rarely announced themselves, they just quietly rearranged everything after the fact.',
   "The street outside had emptied in that particular way streets do near the end of an afternoon, when everyone with somewhere to be has already gotten there. She stood at the window a moment longer than she needed to, then turned back to the room.",
   'What she remembered afterward was not the conversation itself but the pauses in it — the spaces where either of them could have said something true and chose, instead, to let the moment pass. There would be other chances. There were always other chances, until suddenly there weren\'t.',
+  'By the time she reached the kitchen the kettle had already gone cold, which felt like the kind of small failure that shouldn\'t have mattered and somehow did anyway. She put it back on regardless, more out of ritual than thirst.',
+  "Her grandmother used to say that a house remembers everything you don't say out loud in it, and she had spent most of her adult life trying to decide whether that was a comfort or a warning. Standing here now, she still wasn't sure.",
+  'The letter sat unopened on the table for three days before she finally admitted to herself that the waiting had become its own kind of answer. Some things, once delayed long enough, stop being decisions and start being facts.',
+  "He had a way of listening that made you feel like the only interesting thing in the room, which she'd once mistaken for depth and now understood to be a kind of practiced attention, offered a little too easily to be entirely trusted.",
+  'The garden had gone wild in the two years since anyone had touched it, and there was something almost defiant in the way it had done so — as if it had simply decided, on its own terms, what it wanted to become.',
+  "She was not, by nature, a person who believed in omens. But even she had to admit that the timing of it all felt engineered by something with a very particular sense of humor.",
 ]
 
 export default function ReaderPage() {
@@ -26,6 +35,9 @@ export default function ReaderPage() {
   const { books, updateProgress, startReading } = useLibrary()
   const book = books.find((b) => b.id === bookId)
   const [showPacing, setShowPacing] = useState(true)
+  const [showNavToolbar, setShowNavToolbar] = useState(false)
+  const [showToc, setShowToc] = useState(false)
+  const [showBookmarks, setShowBookmarks] = useState(false)
   const [screenIndex, setScreenIndex] = useState(0)
   const pointerStart = useRef(null)
 
@@ -49,11 +61,16 @@ export default function ReaderPage() {
   }
 
   const chapters = getChapters(book)
-  const currentChapter =
-    chapters.find((c, i) => {
-      const next = chapters[i + 1]
-      return (book.currentPage ?? 0) >= c.startPage && (!next || (book.currentPage ?? 0) < next.startPage)
-    }) ?? chapters[0]
+  const currentChapterIndex = chapters.findIndex((c, i) => {
+    const next = chapters[i + 1]
+    return (book.currentPage ?? 0) >= c.startPage && (!next || (book.currentPage ?? 0) < next.startPage)
+  })
+  const currentChapter = currentChapterIndex >= 0 ? chapters[currentChapterIndex] : chapters[0]
+  const nextChapter = chapters[currentChapterIndex + 1]
+  const chapterEndPage = nextChapter ? nextChapter.startPage - 1 : book.lengthPages
+  const pagesLeftInChapter = Math.max(0, chapterEndPage - (book.currentPage ?? 0))
+  const minutesLeftInChapter = Math.max(1, Math.round(pagesLeftInChapter * MINUTES_PER_PAGE))
+  const percentRead = Math.round(((book.currentPage ?? 0) / book.lengthPages) * 100)
 
   const totalScreens = Math.ceil(FILLER_PARAGRAPHS.length / PARAGRAPHS_PER_SCREEN)
   const visibleParagraphs = FILLER_PARAGRAPHS.slice(
@@ -93,22 +110,47 @@ export default function ReaderPage() {
     }
   }
 
+  function handleJumpToPage(page) {
+    updateProgress(book.id, page)
+    setScreenIndex(0)
+    setShowToc(false)
+    setShowBookmarks(false)
+  }
+
   return (
     <div className={styles.page}>
-      {book.status === 'currently_reading' && (
-        <div className={styles.advanceBanner}>
-          <button
-            className={styles.advanceButton}
-            onClick={() => updateProgress(book.id, (book.currentPage ?? 0) + ADVANCE_PAGES)}
-            disabled={(book.currentPage ?? 0) >= book.lengthPages}
-          >
-            + {ADVANCE_PAGES} pages →
-          </button>
-          <span className={styles.advanceHint}>Simulates reading forward</span>
-        </div>
+      {book.status === 'currently_reading' ? (
+        <ReaderHeader
+          chapterTitle={currentChapter.title}
+          minutesLeft={minutesLeftInChapter}
+          onToggleMenu={() => setShowNavToolbar((v) => !v)}
+        />
+      ) : (
+        <ReaderToolbar title={book.title} />
       )}
 
-      <ReaderToolbar title={book.title} />
+      {book.status === 'currently_reading' && showNavToolbar && (
+        <div className={styles.navToolbar}>
+          <button
+            className={styles.navButton}
+            onClick={() => {
+              setShowToc(true)
+              setShowNavToolbar(false)
+            }}
+          >
+            Contents
+          </button>
+          <button
+            className={styles.navButton}
+            onClick={() => {
+              setShowBookmarks(true)
+              setShowNavToolbar(false)
+            }}
+          >
+            Bookmarks
+          </button>
+        </div>
+      )}
 
       <div className={styles.body}>
         {book.status === 'currently_reading' && (
@@ -118,15 +160,11 @@ export default function ReaderPage() {
               onPointerDown={handlePointerDown}
               onPointerUp={handlePointerUp}
             >
-              <div className={styles.chapterHeading}>{currentChapter.title}</div>
               <div className={styles.chapterText}>
                 {visibleParagraphs.map((paragraph, i) => (
                   <p key={screenIndex * PARAGRAPHS_PER_SCREEN + i}>{paragraph}</p>
                 ))}
               </div>
-            </div>
-            <div className={styles.screenIndicator}>
-              {screenIndex + 1} / {totalScreens}
             </div>
           </>
         )}
@@ -150,10 +188,23 @@ export default function ReaderPage() {
         )}
       </div>
 
+      {book.status === 'currently_reading' && (
+        <div className={styles.footer}>
+          <span className={styles.footerTitle}>{book.title}</span>
+          <span className={styles.footerPercent}>{percentRead}%</span>
+        </div>
+      )}
+
       {book.status === 'currently_reading' && showPacing && (
         <Modal title="Progress" onClose={() => setShowPacing(false)}>
           <PacingWidget book={book} />
         </Modal>
+      )}
+
+      {showToc && <TableOfContents book={book} onClose={() => setShowToc(false)} onJumpToPage={handleJumpToPage} />}
+
+      {showBookmarks && (
+        <BookmarksPanel book={book} onClose={() => setShowBookmarks(false)} onJumpToPage={handleJumpToPage} />
       )}
     </div>
   )
