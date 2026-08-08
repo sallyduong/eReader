@@ -42,16 +42,51 @@
 
 .pageArea {
   touch-action: none;
-  user-select: none;
   cursor: pointer;
 }
 
 .chapterText {
   font-family: var(--font-serif);
+  user-select: text;
 }
 
 .chapterText p {
   margin: 0 0 var(--space-3);
+}
+
+.highlightBanner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  background: var(--color-paper-raised);
+  border-left: 3px solid var(--color-accent-amber);
+  padding: var(--space-2) var(--space-4);
+}
+
+.highlightPreview {
+  flex: 1;
+  min-width: 0;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: var(--font-size-xs);
+  color: var(--color-ink-soft);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.highlightButton {
+  flex: none;
+  font-family: var(--font-sans);
+  font-size: var(--font-size-xs);
+  font-weight: 500;
+  color: var(--color-paper);
+  background: var(--color-accent-amber);
+  border: none;
+  border-radius: var(--radius-sm);
+  padding: var(--space-1) var(--space-3);
+  cursor: pointer;
 }
 
 .description {

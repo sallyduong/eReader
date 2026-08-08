@@ -16,7 +16,7 @@ export function LibraryProvider({ children }) {
   const [series] = useState(seedSeries)
   const [collections, setCollections] = useState(seedCollections)
   const [bookmarks, setBookmarks] = useState(seedBookmarks)
-  const [highlights] = useState(seedHighlights)
+  const [highlights, setHighlights] = useState(seedHighlights)
 
   function reorderWantToRead(bookId, direction) {
     setCollections((prev) =>
@@ -82,6 +82,16 @@ export function LibraryProvider({ children }) {
     setBookmarks((prev) => prev.filter((b) => !(b.bookId === bookId && b.location === location)))
   }
 
+  function addHighlight(bookId, location, text) {
+    setHighlights((prev) => [...prev, { bookId, location, text, note: null }])
+  }
+
+  function removeHighlight(bookId, location, text) {
+    setHighlights((prev) =>
+      prev.filter((h) => !(h.bookId === bookId && h.location === location && h.text === text)),
+    )
+  }
+
   const value = {
     books,
     series,
@@ -96,6 +106,8 @@ export function LibraryProvider({ children }) {
     startReading,
     addBookmark,
     removeBookmark,
+    addHighlight,
+    removeHighlight,
   }
 
   return <LibraryContext.Provider value={value}>{children}</LibraryContext.Provider>

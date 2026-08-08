@@ -35,7 +35,7 @@ const FILLER_PARAGRAPHS = [
 
 export default function ReaderPage() {
   const { bookId } = useParams()
-  const { books, updateProgress, startReading } = useLibrary()
+  const { books, updateProgress, startReading, addHighlight } = useLibrary()
   const { brightness, warmth, fontSize, lineSpacing } = useReaderPrefs()
   const book = books.find((b) => b.id === bookId)
   const [showPacing, setShowPacing] = useState(true)
@@ -44,7 +44,9 @@ export default function ReaderPage() {
   const [showToc, setShowToc] = useState(false)
   const [showBookmarks, setShowBookmarks] = useState(false)
   const [screenIndex, setScreenIndex] = useState(0)
+  const [selectedText, setSelectedText] = useState('')
   const pointerStart = useRef(null)
+  const chapterTextRef = useRef(null)
 
   useEffect(() => {
     const screenEl = document.getElementById('device-screen')
@@ -54,6 +56,21 @@ export default function ReaderPage() {
     return () => {
       screenEl.style.overflowY = previousOverflow
     }
+  }, [])
+
+  useEffect(() => {
+    function handleSelectionChange() {
+      const selection = window.getSelection()
+      const text = selection?.toString().trim() ?? ''
+      const container = chapterTextRef.current
+      if (text && container && selection.anchorNode && container.contains(selection.anchorNode)) {
+        setSelectedText(text)
+      } else {
+        setSelectedText('')
+      }
+    }
+    document.addEventListener('selectionchange', handleSelectionChange)
+    return () => document.removeEventListener('selectionchange', handleSelectionChange)
   }, [])
 
   if (!book) {
@@ -103,6 +120,9 @@ export default function ReaderPage() {
     const tapX = pointerStart.current.x - rect.left
     pointerStart.current = null
 
+    // A real text selection means the user was highlighting, not turning pages.
+    if (window.getSelection()?.toString().trim()) return
+
     if (Math.abs(deltaX) >= SWIPE_THRESHOLD && Math.abs(deltaX) > Math.abs(deltaY)) {
       if (deltaX < 0) goToNextScreen()
       else goToPrevScreen()
@@ -122,6 +142,12 @@ export default function ReaderPage() {
     setShowBookmarks(false)
   }
 
+  function handleAddHighlight() {
+    addHighlight(book.id, currentChapter.location, selectedText)
+    window.getSelection()?.removeAllRanges()
+    setSelectedText('')
+  }
+
   return (
     <div className={styles.page} style={{ filter: `brightness(${brightness}%) sepia(${warmth}%)` }}>
       {book.status === 'currently_reading' ? (
@@ -139,6 +165,17 @@ export default function ReaderPage() {
         </ReaderToolbar>
       )}
 
+      {book.status === 'currently_reading' && selectedText && (
+        <div className={styles.highlightBanner}>
+          <span className={styles.highlightPreview}>
+            “{selectedText.length > 50 ? `${selectedText.slice(0, 50)}…` : selectedText}”
+          </span>
+          <button className={styles.highlightButton} onClick={handleAddHighlight}>
+            + Highlight
+          </button>
+        </div>
+      )}
+
       <div className={styles.body}>
         {book.status === 'currently_reading' && (
           <div
@@ -146,7 +183,11 @@ export default function ReaderPage() {
             onPointerDown={handlePointerDown}
             onPointerUp={handlePointerUp}
           >
-            <div className={styles.chapterText} style={{ fontSize: `${fontSize}px`, lineHeight: lineSpacing }}>
+            <div
+              ref={chapterTextRef}
+              className={styles.chapterText}
+              style={{ fontSize: `${fontSize}px`, lineHeight: lineSpacing }}
+            >
               {visibleParagraphs.map((paragraph, i) => (
                 <p key={screenIndex * PARAGRAPHS_PER_SCREEN + i}>{paragraph}</p>
               ))}

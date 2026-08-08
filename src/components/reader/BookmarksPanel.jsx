@@ -4,7 +4,7 @@ import { getChapters } from '../../data/chapters.js'
 import styles from './BookmarksPanel.module.css'
 
 export default function BookmarksPanel({ book, onClose, onJumpToPage }) {
-  const { bookmarks, highlights, addBookmark, removeBookmark } = useLibrary()
+  const { bookmarks, highlights, addBookmark, removeBookmark, removeHighlight } = useLibrary()
   const chapters = getChapters(book)
   const bookBookmarks = bookmarks.filter((b) => b.bookId === book.id)
   const bookHighlights = highlights.filter((h) => h.bookId === book.id)
@@ -57,13 +57,20 @@ export default function BookmarksPanel({ book, onClose, onJumpToPage }) {
       ) : (
         <ul className={styles.list}>
           {bookHighlights.map((highlight, i) => (
-            <li key={`${highlight.location}-${i}`} className={styles.highlightItem}>
+            <li key={`${highlight.location}-${i}`} className={styles.highlightRow}>
               <button
                 className={styles.highlightButton}
                 onClick={() => onJumpToPage(locationToPage(highlight.location))}
               >
                 <span className={styles.highlightText}>“{highlight.text}”</span>
                 <span className={styles.highlightPage}>Page {locationToPage(highlight.location)}</span>
+              </button>
+              <button
+                className={styles.removeButton}
+                onClick={() => removeHighlight(book.id, highlight.location, highlight.text)}
+                aria-label="Remove highlight"
+              >
+                ✕
               </button>
             </li>
           ))}
